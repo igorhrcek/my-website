@@ -1,10 +1,11 @@
 # The ID card on the left of every page, your links, and the `fetch` card in the terminal.
+# {years} anywhere in the text becomes the years since 2006 (src/site.config.ts), counted at build time.
 
 name: Igor
 kicker: Netrunner
 role: Site reliability engineer
 intro: >-
-  Senior SRE with a CTO background and 15+ years of building and running web platforms.
+  Senior SRE with a CTO background and {years} years of building and running web platforms.
   Kubernetes, observability, security, and AI in day-to-day operations. The terminal here is live.
 
 card:
@@ -14,9 +15,9 @@ card:
   - [Deck, "Kubernetes · GKE · FluxCD"]
 
 links:
-  email: ""      # TODO: your address. The Contact button stays hidden while this is empty.
+  email: hello@netrunner.rs   # The Contact button is hidden while this is empty.
   github: https://github.com/igorhrcek
-  linkedin: ""   # TODO: your profile URL. The LinkedIn button stays hidden while this is empty.
+  linkedin: https://linkedin.com/in/igorhrcek   # The LinkedIn button is hidden while this is empty.
 
 # The `fetch` card: rows printed beside the ASCII art. The last row shows the colour swatches.
 # Quote the values: an unquoted comma splits a row in two.
@@ -28,7 +29,7 @@ fetch:
   - ["day job   ", "Senior SRE @ MailerLite"]
   - ["stack     ", "Kubernetes · GKE · FluxCD · Prometheus"]
   - ["past      ", "CTO, Mint Hosting · 2010-2024"]
-  - ["uptime    ", "15+ years on web platforms"]
+  - ["uptime    ", "{years} years on web platforms"]
   - ["node      ", "Belgrade, Serbia"]
   - ["os        ", "DeckOS, read-only"]
   - ["", ""]

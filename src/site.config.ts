@@ -7,12 +7,16 @@
  */
 const preview = process.env.DECK_PREVIEW === '1';
 
+/** The year it all started. `{years}` in the data files becomes the years since then, at build time. */
+export const since = 2006;
+export const years = new Date().getFullYear() - since;
+
 export const site = {
-  /** Public URL, used for canonical links and social cards. Set it once the domain is known. */
-  url: '' as string,
+  /** Public URL: canonical links, social cards, sitemap and robots.txt. */
+  url: 'https://igor.hrcek.rs',
   title: "Igor's deck",
   description:
-    'Igor Hrček. Senior SRE with a CTO background and 15+ years of building and running web platforms.',
+    `Igor Hrček. Senior SRE with a CTO background and ${years} years of building and running web platforms.`,
 
   features: {
     blog: preview || false,

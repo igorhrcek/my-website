@@ -1,6 +1,6 @@
 /** Build-time glue: reads the YAML data and Markdown collections and shapes them for pages and the shell. */
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
-import { site } from '../site.config';
+import { site, years } from '../site.config';
 import type { ShellData, ShellPost, ShellProject } from './shell';
 
 type FileLine = string | { text: string; when?: 'projects' | 'blog'; unless?: 'projects' | 'blog' };
@@ -11,7 +11,18 @@ async function must<C extends 'profile' | 'career' | 'files'>(name: C) {
   return entry.data as CollectionEntry<C>['data'];
 }
 
-export const getProfile = () => must('profile');
+/** Replace {years} with the years since site.config's `since`. */
+export const fill = (s: string) => s.replace(/\{years\}/g, String(years));
+
+export async function getProfile() {
+  const p = await must('profile');
+  return {
+    ...p,
+    intro: fill(p.intro),
+    card: p.card.map(([k, v]) => [k, fill(v)] as [string, string]),
+    fetch: p.fetch.map((r) => r.map(fill) as typeof r),
+  };
+}
 
 export const ymd = (d: Date) => d.toISOString().slice(0, 10);
 
@@ -36,10 +47,10 @@ export async function getProjects() {
 function visible(lines: FileLine[]): string[] {
   const on = { projects: site.features.projects, blog: site.features.blog };
   return lines.flatMap((l) => {
-    if (typeof l === 'string') return [l];
+    if (typeof l === 'string') return [fill(l)];
     if (l.when && !on[l.when]) return [];
     if (l.unless && on[l.unless]) return [];
-    return [l.text];
+    return [fill(l.text)];
   });
 }
 
@@ -72,7 +83,7 @@ export async function shellData(home: boolean): Promise<ShellData> {
     ...(i ? [''] : []),
     j.years,
     `  ${j.role} · ${j.company}`,
-    `  ${j.what}`,
+    `  ${fill(j.what)}`,
   ]);
   const { email, github, linkedin } = profile.links;
 

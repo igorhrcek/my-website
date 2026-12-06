@@ -3,11 +3,12 @@
 #
 # A line can be plain text, or { text, when: projects|blog } to show it only while that section is live,
 # or { text, unless: projects|blog } to show it only while the section is hidden.
+# {years} becomes the years since 2006, counted at build time.
 
 about:
-  - Igor. Senior Site Reliability Engineer, former CTO, netrunner on the side.
+  - Hi, I am Igor Hrček. Senior Site Reliability Engineer, former CTO, netrunner on the side.
   - ""
-  - "I have spent 15+ years building and running web platforms: hosting, WordPress at scale, and SaaS on Kubernetes."
+  - "I have spent {years} years building and running web platforms: hosting, WordPress at scale, and SaaS on Kubernetes."
   - ""
   - >-
     These days it is reliability work at MailerLite. Kubernetes and GKE operations, observability,
@@ -34,13 +35,13 @@ status:
 
 stack:
   - platform  Kubernetes / GKE, Helm, FluxCD, CI/CD
-  - observe   Prometheus, VictoriaMetrics, VictoriaLogs
+  - observe   Prometheus, VictoriaMetrics, VictoriaLogs, OpenTelemetry
   - security  vulnerability management, hardening, reviews
   - code      Python, Go, PHP, Bash
-  - ai        triage, troubleshooting, small assistants
+  - ai        orchestration, triage, troubleshooting, small assistants
 
 # secret.txt: an easter egg. Anyone reading the page source can see the password and the message.
 secret:
   password: meow
   lines:
-    - "[YOUR SECRET MESSAGE]"   # TODO: the message
+    - "If we turn our backs on our principles, we stop being human"   # TODO: the message
