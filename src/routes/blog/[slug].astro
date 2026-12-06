@@ -1,0 +1,59 @@
+---
+/* Routed only when site.features.blog is on (astro.config.mjs). */
+import { render } from 'astro:content';
+import Deck from '../../layouts/Deck.astro';
+import { site } from '../../site.config';
+import { getPosts, postHref, readMinutes, ymd } from '../../lib/deck';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  // Newest first: the next item in the list is the older post.
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, older: posts[i + 1], newer: posts[i - 1] },
+  }));
+}
+
+const { post, older, newer } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: d.title,
+  description: d.summary,
+  datePublished: d.date.toISOString(),
+  author: { '@type': 'Person', name: 'Igor Hrček', ...(site.url ? { url: site.url } : {}) },
+  ...(site.url ? { url: site.url.replace(/\/$/, '') + postHref(post.id) } : {}),
+  ...(d.tags.length ? { keywords: d.tags.join(', ') } : {}),
+};
+---
+
+<Deck
+  title={`${d.title} · Igor's deck`}
+  description={d.summary}
+  cwd="~/blog"
+  echo={`cat blog/${post.id}.md`}
+  current="blog"
+  article={{ published: d.date, tags: d.tags }}
+  schema={schema}
+>
+  <article class="post">
+    <header class="post-head">
+      <h1>{d.title}</h1>
+      <div class="meta">
+        <time datetime={d.date.toISOString()}>{ymd(d.date)}</time>
+        <span>{readMinutes(post.body)} min read</span>
+        {d.draft && <span class="acc">draft</span>}
+      </div>
+    </header>
+    <div class="prose"><Content /></div>
+    {(older || newer) && (
+      <nav class="pager" aria-label="More posts">
+        {older && <a href={postHref(older.id)}><span class="label">Older</span><strong>{older.data.title}</strong></a>}
+        {newer && <a class="newer" href={postHref(newer.id)}><span class="label">Newer</span><strong>{newer.data.title}</strong></a>}
+      </nav>
+    )}
+  </article>
+</Deck>

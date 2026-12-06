@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- The social card (public/og.png). Regenerate with: bun run og -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: 'Chakra Petch'; font-weight: 700; src: url('../node_modules/@fontsource/chakra-petch/files/chakra-petch-latin-700-normal.woff2'); }
+@font-face { font-family: 'Chakra Petch'; font-weight: 700; src: url('../node_modules/@fontsource/chakra-petch/files/chakra-petch-latin-ext-700-normal.woff2'); unicode-range: U+0100-024F; }
+@font-face { font-family: 'Chakra Petch'; font-weight: 600; src: url('../node_modules/@fontsource/chakra-petch/files/chakra-petch-latin-600-normal.woff2'); }
+@font-face { font-family: 'JBM'; src: url('../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2'); font-weight: 100 800; }
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+body { position: relative; background: #07080c; color: #e6e9f2; font-family: 'JBM', monospace;
+  background-image: linear-gradient(rgba(120,140,190,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(120,140,190,.07) 1px, transparent 1px);
+  background-size: 48px 48px; }
+.bar { position: absolute; left: 0; right: 0; top: 0; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 56px; border-bottom: 1px solid #262b3b;
+  font-size: 16px; letter-spacing: .16em; text-transform: uppercase; color: #9aa3b8; }
+.brand { font-family: 'Chakra Petch'; font-weight: 700; font-size: 22px; letter-spacing: .1em; color: #e6e9f2; }
+.acc { color: #e8ff3a; }
+.led { display: inline-block; width: 10px; height: 10px; background: #e8ff3a; box-shadow: 0 0 12px #e8ff3a; margin-right: 12px; }
+.left { position: absolute; left: 56px; top: 116px; }
+.kicker { display: flex; align-items: center; gap: 14px; font-size: 18px; letter-spacing: .16em; text-transform: uppercase; color: #9aa3b8; }
+.kicker::before { content: ''; width: 40px; height: 2px; background: #e8ff3a; }
+h1 { margin: 26px 0 0; font-family: 'Chakra Petch'; font-weight: 700; font-size: 176px; line-height: .82; text-transform: uppercase; color: #f4f6fb; letter-spacing: -.02em; }
+.role { margin-top: 30px; font-family: 'Chakra Petch'; font-weight: 600; font-size: 30px; text-transform: uppercase; letter-spacing: .06em; color: #e8ff3a; }
+.full { margin-top: 18px; font-size: 22px; color: #c3c9d9; }
+.term { position: absolute; right: 56px; top: 116px; width: 470px; height: 410px; background: #262b3b; padding: 1px;
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px)); }
+.term > div { height: 100%; background: #05060a; padding: 26px 28px; box-sizing: border-box; font-size: 17px; line-height: 1.75;
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px)); }
+.k { color: #e8ff3a; font-weight: 700; display: inline-block; width: 112px; }
+.v { color: #c3c9d9; }
+.pal { display: flex; margin-top: 14px; } .pal span { width: 34px; height: 18px; }
+.prompt { margin-top: 18px; color: #e8ff3a; font-weight: 700; }
+.cur { display: inline-block; width: 11px; height: 20px; background: #e8ff3a; vertical-align: -3px; margin-left: 8px; }
+.scan { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 1px, transparent 1px 3px); }
+</style></head>
+<body>
+  <div class="bar"><span class="brand">Igor<span class="acc">//</span>deck</span><span><span class="led"></span>Link up · read-only</span></div>
+  <div class="left">
+    <div class="kicker">Netrunner</div>
+    <h1>Igor</h1>
+    <div class="role">Site reliability engineer</div>
+    <div class="full">Igor Hrček · Belgrade, Serbia</div>
+  </div>
+  <div class="term"><div>
+    <div class="acc">[ ok ] link established · igor.deck</div>
+    <div style="height:10px"></div>
+    <div><span class="k">operator</span><span class="v">Igor</span></div>
+    <div><span class="k">day job</span><span class="v">Senior SRE @ MailerLite</span></div>
+    <div><span class="k">stack</span><span class="v">Kubernetes · GKE · FluxCD</span></div>
+    <div><span class="k">past</span><span class="v">CTO, Mint Hosting</span></div>
+    <div><span class="k">uptime</span><span class="v">15+ years on web platforms</span></div>
+    <div class="pal"><span style="background:#e8ff3a"></span><span style="background:#3df0ff"></span><span style="background:#ff3d7f"></span><span style="background:#f4f6fb"></span><span style="background:#9aa3b8"></span><span style="background:#262b3b"></span></div>
+    <div class="prompt">guest@deck:~$<span class="cur"></span></div>
+  </div></div>
+  <div class="scan"></div>
+</body></html>

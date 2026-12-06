@@ -1,0 +1,47 @@
+---
+/** Every page: the top bar, the ID card on the left and the terminal on the right. */
+import '@fontsource/chakra-petch/500.css';
+import '@fontsource/chakra-petch/600.css';
+import '@fontsource/chakra-petch/700.css';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/deck.css';
+import Head from '../components/Head.astro';
+import IdCard from '../components/IdCard.astro';
+import Terminal from '../components/Terminal.astro';
+import { site } from '../site.config';
+
+interface Props {
+  title: string;
+  description: string;
+  cwd?: string;
+  echo?: string;
+  current?: 'projects' | 'blog';
+  article?: { published: Date; tags?: string[] };
+  noindex?: boolean;
+  schema?: Record<string, unknown>;
+}
+
+const { title, description, cwd, echo, current, article, noindex, schema } = Astro.props;
+const home = !echo && (cwd ?? '~') === '~';
+---
+
+<!doctype html>
+<html lang="en" class="no-js" style={`--acc: ${site.look.accent}`}>
+  <head>
+    <script is:inline>document.documentElement.classList.remove('no-js');</script>
+    <Head title={title} description={description} article={article} noindex={noindex} schema={schema} />
+  </head>
+  <body>
+    <div class="deck">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Igor's deck, home">Igor<span>//</span>deck</a>
+        <span class="link-status"><span class="led" aria-hidden="true"></span><span>Link up · read-only</span></span>
+      </header>
+      <main class="main">
+        <IdCard current={current} nameIsHeading={home} />
+        <Terminal cwd={cwd} echo={echo}><slot /></Terminal>
+      </main>
+      {site.look.scanlines && <div class="scanlines" aria-hidden="true"></div>}
+    </div>
+  </body>
+</html>

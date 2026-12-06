@@ -1,0 +1,23 @@
+---
+import Deck from '../layouts/Deck.astro';
+import { site } from '../site.config';
+import { getProfile } from '../lib/deck';
+
+const p = await getProfile();
+const sameAs = [p.links.github, p.links.linkedin].filter(Boolean);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Igor Hrček',
+  jobTitle: 'Senior Site Reliability Engineer',
+  worksFor: { '@type': 'Organization', name: 'MailerLite' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Belgrade', addressCountry: 'RS' },
+  knowsAbout: ['Kubernetes', 'Google Kubernetes Engine', 'FluxCD', 'Observability', 'Site reliability engineering', 'Security'],
+  description: site.description,
+  ...(site.url ? { url: site.url } : {}),
+  ...(sameAs.length ? { sameAs } : {}),
+};
+---
+
+<Deck title="Igor Hrček · Senior SRE · Igor's deck" description={site.description} schema={schema} />

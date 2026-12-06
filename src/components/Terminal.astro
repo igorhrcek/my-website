@@ -1,0 +1,61 @@
+---
+/**
+ * The terminal frame. On home it is the screen itself; on other pages it holds the page's content
+ * (the slot) and the live prompt below it. The first screen is rendered here at build time, so it reads
+ * fine without JavaScript; the browser script then takes over.
+ */
+import { site } from '../site.config';
+import { boot, chips, PROMPT } from '../lib/shell';
+import { linesHtml } from '../lib/render';
+import { shellData } from '../lib/deck';
+
+interface Props {
+  /** Shown in the title bar: ~, ~/blog, ~/projects. */
+  cwd?: string;
+  /** The command echoed above the page content, e.g. "ls -t blog". */
+  echo?: string;
+}
+
+const { cwd = '~', echo } = Astro.props;
+const home = cwd === '~' && !echo;
+const data = await shellData(home);
+const first = home ? linesHtml(boot(data, new Date())) : '';
+const config = { data, boot: home && site.look.bootAnimation };
+---
+
+<section class="term" aria-label="Terminal" data-terminal>
+  <div class="term-in">
+    <div class="term-bar">
+      <span>tty0 · guest@deck:{cwd}</span>
+      {home ? <span class="hint">↑ history · tab completes</span> : <a href="/">← home</a>}
+    </div>
+    <div class:list={['out', { screen: home }]} data-out data-boot={config.boot ? '' : undefined} aria-live="polite">
+      {echo && <div class="echo">{PROMPT} {echo}</div>}
+      <slot />
+      <div data-lines set:html={first} />
+    </div>
+    <div class="chips">
+      {chips(data).map(([label, cmd]) => <button class="chip" type="button" data-cmd={cmd}>{label}</button>)}
+    </div>
+    <form class="prompt" data-prompt>
+      <label for="cli" data-label>{PROMPT}</label>
+      <input
+        id="cli"
+        class="cli"
+        type="text"
+        placeholder="try: help"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        enterkeyhint="send"
+      />
+      <span class="cur" aria-hidden="true"></span>
+    </form>
+  </div>
+  <script type="application/json" data-shell set:html={JSON.stringify(config).replace(/</g, '\\u003c')} />
+</section>
+
+<script>
+  import { start } from '../scripts/terminal';
+  document.querySelectorAll<HTMLElement>('[data-terminal]').forEach(start);
+</script>

@@ -1,0 +1,47 @@
+# The ID card on the left of every page, your links, and the `fetch` card in the terminal.
+
+name: Igor
+kicker: Netrunner
+role: Site reliability engineer
+intro: >-
+  Senior SRE with a CTO background and 15+ years of building and running web platforms.
+  Kubernetes, observability, security, and AI in day-to-day operations. The terminal here is live.
+
+card:
+  - [Handle, "Igor Hrček"]
+  - [Day job, "Senior SRE, MailerLite"]
+  - [Node, "Belgrade, Serbia"]
+  - [Deck, "Kubernetes · GKE · FluxCD"]
+
+links:
+  email: ""      # TODO: your address. The Contact button stays hidden while this is empty.
+  github: https://github.com/igorhrcek
+  linkedin: ""   # TODO: your profile URL. The LinkedIn button stays hidden while this is empty.
+
+# The `fetch` card: rows printed beside the ASCII art. The last row shows the colour swatches.
+# Quote the values: an unquoted comma splits a row in two.
+fetch:
+  - ["guest@igor.deck", ""]
+  - ["", "---------------"]
+  - ["operator  ", "Igor"]
+  - ["class     ", "Netrunner"]
+  - ["day job   ", "Senior SRE @ MailerLite"]
+  - ["stack     ", "Kubernetes · GKE · FluxCD · Prometheus"]
+  - ["past      ", "CTO, Mint Hosting · 2010-2024"]
+  - ["uptime    ", "15+ years on web platforms"]
+  - ["node      ", "Belgrade, Serbia"]
+  - ["os        ", "DeckOS, read-only"]
+  - ["", ""]
+  - ["", "", palette]
+
+art: |2-
+   .    *     .    
+          .-.      
+     *  -(   )-    
+          `-'  .   
+    /\_/\          
+   ( o.o )   *     
+    > ^ <          
+   /     \    .    
+  (  | |  )__      
+   \_|_|_/___)     

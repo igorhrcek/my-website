@@ -1,0 +1,47 @@
+---
+/* Routed only when site.features.projects is on (astro.config.mjs). */
+import { render } from 'astro:content';
+import Deck from '../../layouts/Deck.astro';
+import { getProjects } from '../../lib/deck';
+
+const projects = await getProjects();
+const rendered = await Promise.all(projects.map(async (p) => ({ p, Content: (await render(p)).Content })));
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<Deck
+  title="Projects · Igor's deck"
+  description="Things Igor Hrček has built: open-source tools for running and securing web platforms."
+  cwd="~/projects"
+  echo="ls -l projects"
+  current="projects"
+>
+  {rendered.map(({ p, Content }, i) => (
+    <article class="project" id={p.data.name}>
+      <div class="label"><span class="acc">PRJ.{pad(i + 1)}</span> · {p.data.kind}</div>
+      <h2>{p.data.name}</h2>
+      <p>{p.data.description}</p>
+      {p.data.tags.length > 0 && <div class="tags">{p.data.tags.map((t) => <span>{t}</span>)}</div>}
+      <a class="btn pri" href={p.data.url} rel="noopener">
+        <span>{p.data.linkLabel}</span>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h8v8M13 3L3 13"></path></svg>
+      </a>
+      {p.data.install && (
+        <div class="install">
+          <span class="label">Install</span>
+          <code><span class="dollar">$</span> {p.data.install}</code>
+        </div>
+      )}
+      {p.data.commands.length > 0 && (
+        <div class="cmds">
+          <span class="label">Commands</span>
+          {p.data.commands.map((c) => (
+            <div class="cmd"><code><span class="dollar">$</span> {c.cmd}</code><span>{c.desc}</span></div>
+          ))}
+        </div>
+      )}
+      {p.body?.trim() && <div class="prose"><Content /></div>}
+    </article>
+  ))}
+  <div class="tally">{projects.length} project{projects.length === 1 ? '' : 's'}. More when they are ready.</div>
+</Deck>

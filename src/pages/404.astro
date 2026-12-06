@@ -1,0 +1,9 @@
+---
+import Deck from '../layouts/Deck.astro';
+---
+
+<Deck title="404 · Igor's deck" description="Nothing at this address." echo="cd $REQUEST_URI" noindex>
+  <div class="ln k-err"><span class="ln-t">deck: no such file or directory</span></div>
+  <div class="ln k-dim"><span class="ln-t">This page is not on the deck. Head <a href="/">home</a>, or type "help".</span></div>
+  <div class="ln k-out"><span class="ln-t"> </span></div>
+</Deck>

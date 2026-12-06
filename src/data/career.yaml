@@ -1,0 +1,56 @@
+# career.txt in the terminal, newest first. `years` is free text.
+
+jobs:
+  - years: 2022 - now
+    role: Senior Site Reliability Engineer
+    company: MailerLite
+    what: Reliability, observability, security and platform operations on Kubernetes/GKE
+
+  - years: 2010 - 2024
+    role: CTO and co-founder
+    company: Mint Hosting
+    what: "Serbian hosting provider: shared hosting, VPS, e-mail, managed WordPress"
+
+  - years: 2016 - 2024
+    role: Lead Engineer
+    company: StakUp
+    what: >-
+      Helped architect and build inGauge, a decision-support platform for trucking companies.
+      It took in huge volumes of their financial and operational data, ran the statistics,
+      and showed each company how it measured up against the competition
+
+  - years: 2013 - 2018
+    role: Founder and CTO
+    company: Transcribit
+    what: >-
+      My own startup: record a meeting, get the transcript back. Built all of it,
+      from the infrastructure to the web app and the API behind the phone app
+
+  - years: 2009 - 2012
+    role: Senior PHP Software Engineer
+    company: Motionapps
+    what: "Built CallRec, a call-recording service: the PHP application and its AWS infrastructure"
+
+  - years: 2007 - 2009
+    role: Web Developer
+    company: Vip mobile
+    what: >-
+      Website, intranet and all of internet marketing, solo, first for Serbia and then Macedonia.
+      Ended up leading a developer team in Bulgaria that served all three countries
+
+  - years: 2004 - 2008
+    role: Owner
+    company: CDRS Hosting
+    what: My first hosting company
+
+  - years: 2006 - 2007
+    role: IT Manager
+    company: Intertel
+    what: Ran the Windows network and built the whole web system behind their VAS SMS services
+
+  - years: 2005 - 2006
+    role: Web Developer and Linux sysadmin
+    company: SJU Plovput
+    what: >-
+      Helped build real-time ship tracking on the Danube, and deployed the servers
+      along Serbia's river banks that feed it

@@ -1,0 +1,59 @@
+---
+/** The left column on every page: name, role, facts and the buttons. */
+import { site } from '../site.config';
+import { getProfile } from '../lib/deck';
+
+interface Props {
+  /** Which section button is marked as the current page. */
+  current?: 'projects' | 'blog';
+  /** The name is the page's h1 on home; on content pages the content owns the h1. */
+  nameIsHeading?: boolean;
+}
+
+const { current, nameIsHeading = false } = Astro.props;
+const p = await getProfile();
+const NameTag = nameIsHeading ? 'h1' : 'p';
+const secondary = [
+  site.features.projects && { label: 'Projects', href: '/projects/', key: 'projects' },
+  site.features.blog && { label: 'Blog', href: '/blog/', key: 'blog' },
+  p.links.github && { label: 'GitHub', href: p.links.github },
+  p.links.linkedin && { label: 'LinkedIn', href: p.links.linkedin },
+].filter(Boolean) as { label: string; href: string; key?: string }[];
+---
+
+<aside class="card" aria-label="About Igor">
+  <div class="card-head">
+    <div class="kicker">{p.kicker}</div>
+    <NameTag class:list={['name', { glitch: site.look.glitch }]}>{p.name}</NameTag>
+    <div class="role">{p.role}</div>
+    <p class="intro">{p.intro}</p>
+  </div>
+
+  <dl class="facts">
+    {p.card.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+  </dl>
+
+  <div class="card-foot">
+    <nav class="buttons" aria-label="Links">
+      {p.links.email && (
+        <a class="btn pri wide" href={`mailto:${p.links.email}`}>
+          <span>Contact</span>
+          <svg aria-hidden="true" width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2h22v12h-6v4H8v-4H2z"></path><path d="M8 2v5M11.3 2v5M14.7 2v5M18 2v5"></path></svg>
+        </a>
+      )}
+      {secondary.map((b, i) => {
+        const external = b.href.startsWith('http');
+        const span = secondary.length % 2 === 1 && i === secondary.length - 1;
+        return (
+          <a
+            class:list={['btn sec', { span }]}
+            href={b.href}
+            aria-current={b.key && b.key === current ? 'page' : undefined}
+            rel={external ? 'me noopener' : undefined}
+          >{b.label}</a>
+        );
+      })}
+    </nav>
+    <div class="hex" aria-hidden="true">7F 45 4C 46 02 01 01 00 00 00 00 00 00 00 00 00 03 00 3E 00</div>
+  </div>
+</aside>

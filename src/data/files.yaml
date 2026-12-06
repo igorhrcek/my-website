@@ -1,0 +1,46 @@
+# The text files in ~ that `ls` lists and `cat` prints.
+# career.txt comes from career.yaml and contact.txt from the links in profile.yaml.
+#
+# A line can be plain text, or { text, when: projects|blog } to show it only while that section is live,
+# or { text, unless: projects|blog } to show it only while the section is hidden.
+
+about:
+  - Igor. Senior Site Reliability Engineer, former CTO, netrunner on the side.
+  - ""
+  - "I have spent 15+ years building and running web platforms: hosting, WordPress at scale, and SaaS on Kubernetes."
+  - ""
+  - >-
+    These days it is reliability work at MailerLite. Kubernetes and GKE operations, observability,
+    incident response and security. I move between designing a system, writing the code,
+    and being on the call when it breaks.
+  - ""
+  - >-
+    I also put AI to work in operations: triage, troubleshooting, knowledge capture,
+    and small assistants that take the dull parts off engineers.
+  - ""
+  - >-
+    Before this I co-founded Mint Hosting, a Serbian hosting provider, and ran its technology
+    and operations as CTO. Alongside it I helped build inGauge, a platform that crunches
+    financial and operational data for trucking companies.
+  - ""
+  - 'Always up for a conversation about business or technology, or just a hello: try "contact".'
+
+status:
+  - day job   Senior SRE at MailerLite
+  - learning  eBPF for security work
+  - { text: 'projects  wp-cli-secure-command (try "ls projects")', when: projects }
+  - { text: "projects  nothing public loaded yet", unless: projects }
+  - blog      not yet. maybe some day.
+
+stack:
+  - platform  Kubernetes / GKE, Helm, FluxCD, CI/CD
+  - observe   Prometheus, VictoriaMetrics, VictoriaLogs
+  - security  vulnerability management, hardening, reviews
+  - code      Python, Go, PHP, Bash
+  - ai        triage, troubleshooting, small assistants
+
+# secret.txt: an easter egg. Anyone reading the page source can see the password and the message.
+secret:
+  password: meow
+  lines:
+    - "[YOUR SECRET MESSAGE]"   # TODO: the message

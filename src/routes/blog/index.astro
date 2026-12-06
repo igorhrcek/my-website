@@ -1,0 +1,29 @@
+---
+/* Routed only when site.features.blog is on (astro.config.mjs). */
+import Deck from '../../layouts/Deck.astro';
+import { getPosts, postHref, readMinutes, ymd } from '../../lib/deck';
+
+const posts = await getPosts();
+---
+
+<Deck
+  title="Blog · Igor's deck"
+  description="Igor Hrček writes about Kubernetes, observability, security and running web platforms."
+  cwd="~/blog"
+  echo="ls -t blog"
+  current="blog"
+>
+  <div class="posts">
+    {posts.map((p) => (
+      <a class="row" href={postHref(p.id)}>
+        <time datetime={p.data.date.toISOString()}>{ymd(p.data.date)}</time>
+        <span class="row-main">
+          <span class="rn">{p.data.title}</span>
+          <span class="row-sum">{p.data.summary}</span>
+        </span>
+        <span class="row-min">{readMinutes(p.body)} min read</span>
+      </a>
+    ))}
+  </div>
+  <div class="tally">{posts.length} post{posts.length === 1 ? '' : 's'}, newest first.</div>
+</Deck>
